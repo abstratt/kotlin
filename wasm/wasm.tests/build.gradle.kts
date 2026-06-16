@@ -340,10 +340,11 @@ fun Test.setupSpiderMonkey() {
         .map { it.destinationDir }
         .map { it.resolve("js") }
 
-    jvmArgumentProviders += objects.newInstance<SystemPropertyClasspathProvider>().apply {
+    // jvmArgumentProviders is now a ListProperty; append with add(...) instead of +=
+    jvmArgumentProviders.add(objects.newInstance<SystemPropertyClasspathProvider>().apply {
         classpath.from(jsShellExecutablePath)
         property.set("javascript.engine.path.SpiderMonkey")
-    }
+    })
 }
 
 fun Test.setupWasmEdge() {
@@ -352,20 +353,20 @@ fun Test.setupWasmEdge() {
             task.into.file("bin/wasmedge")
         }
 
-    jvmArgumentProviders += objects.newInstance<SystemPropertyClasspathProvider>().apply {
+    jvmArgumentProviders.add(objects.newInstance<SystemPropertyClasspathProvider>().apply {
         classpath.from(wasmEdgeExecutablePath)
         property.set("wasm.engine.path.WasmEdge")
-    }
+    })
 }
 
 fun Test.setupJsc() {
     val jscRunnerExecutablePath = createJscRunner
         .flatMap { it.outputFile }
 
-    jvmArgumentProviders += objects.newInstance<SystemPropertyClasspathProvider>().apply {
+    jvmArgumentProviders.add(objects.newInstance<SystemPropertyClasspathProvider>().apply {
         classpath.from(jscRunnerExecutablePath)
         property.set("javascript.engine.path.JavaScriptCore")
-    }
+    })
 }
 
 fun Test.setupWasmtime() {
@@ -373,10 +374,10 @@ fun Test.setupWasmtime() {
         .flatMap { it.into.dir("wasmtime-v${wasmtimeVersion.get()}-$wasmtimePlatformSuffix") }
         .map { it.file("wasmtime") }
 
-    jvmArgumentProviders += objects.newInstance<SystemPropertyClasspathProvider>().apply {
+    jvmArgumentProviders.add(objects.newInstance<SystemPropertyClasspathProvider>().apply {
         classpath.from(wasmtime)
         property.set("wasm.engine.path.Wasmtime")
-    }
+    })
 }
 
 testsJar {}
