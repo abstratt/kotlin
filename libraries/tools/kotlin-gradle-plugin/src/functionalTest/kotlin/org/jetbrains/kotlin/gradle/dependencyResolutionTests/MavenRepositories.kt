@@ -12,8 +12,7 @@ import org.gradle.kotlin.dsl.repositories
 import org.jetbrains.kotlin.gradle.util.enableDependencyVerification
 
 fun RepositoryHandler.mavenCentralCacheRedirector(): MavenArtifactRepository =
-    // UrlArtifactRepository.url is now Property<URI>; pass a URI rather than a String.
-    maven { it.getUrl().set(java.net.URI("https://cache-redirector.jetbrains.com/maven-central")) }
+    maven { it.setUrl("https://cache-redirector.jetbrains.com/maven-central") }
 
 /**
  * Resolves Kotlin build artifacts from `build/repo` via a standard `maven { url }` repository.
@@ -24,7 +23,7 @@ fun RepositoryHandler.mavenCentralCacheRedirector(): MavenArtifactRepository =
 fun RepositoryHandler.kotlinBuildDeps(): MavenArtifactRepository {
     val buildRepo = System.getProperty("kotlinBuildRepo")
         ?: error("kotlinBuildRepo is not set; functionalTest task must provide it")
-    return maven { it.getUrl().set(java.io.File(buildRepo).toURI()) }
+    return maven { it.url = java.io.File(buildRepo).toURI() }
 }
 
 fun Project.configureRepositoriesForTests() {

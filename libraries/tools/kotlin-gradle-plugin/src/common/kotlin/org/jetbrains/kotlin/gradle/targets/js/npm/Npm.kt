@@ -119,8 +119,7 @@ class Npm internal constructor(
             val command = environment.executable
 
             execSpec.executable = command
-            // ExecSpec.args is now a ListProperty<String>; setArgs was removed.
-            execSpec.args.set(arguments)
+            execSpec.setArgs(arguments)
             execSpec.workingDir = dir.get()
         }
     }

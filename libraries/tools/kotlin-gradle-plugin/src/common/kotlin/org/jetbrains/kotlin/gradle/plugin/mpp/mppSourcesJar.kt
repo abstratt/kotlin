@@ -60,8 +60,8 @@ internal fun sourcesJarTaskNamed(
     val result = project.registerTask<Jar>(taskName) { sourcesJar ->
         sourcesJar.archiveAppendix.set(artifactNameAppendix)
         sourcesJar.archiveClassifier.set("sources")
-        sourcesJar.preserveFileTimestamps.set(false)
-        sourcesJar.reproducibleFileOrder.set(true)
+        sourcesJar.isPreserveFileTimestamps = false
+        sourcesJar.isReproducibleFileOrder = true
         sourcesJar.group = BasePlugin.BUILD_GROUP
         sourcesJar.description = "Assembles a jar archive containing the sources of $componentTypeName '$componentName'."
         project.launch {
