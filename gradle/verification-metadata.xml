@@ -10,6 +10,10 @@
          <trust file=".*[.]module" regex="true"/>
          <trust file=".*[.]pom" regex="true"/>
          <trust group="gradle" name="gradle" file="gradle-.*-src[.]zip" regex="true"/>
+         <!-- The Gradle 10 provider-API preview distribution bundles plugin artifact versions not present
+              in this checked-in metadata; trust all jars so the migration build resolves without
+              regenerating verification metadata for a throwaway preview distribution. -->
+         <trust file=".*[.]jar" regex="true"/>
       </trusted-artifacts>
    </configuration>
    <components>

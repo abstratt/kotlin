@@ -258,13 +258,14 @@ abstract class ProjectTestsExtension(val project: Project) {
                 false -> GeneratorInputKind.SourceSetJar
             }
         ) {
-            this.args = buildList {
+            // args is now a ListProperty; set the built list rather than assigning a raw List
+            this.args.set(buildList {
                 add(generationPath.asFile.absolutePath)
                 if (generateTestsInBuildDirectory) {
                     add("allowGenerationOnTeamCity")
                     add("skipTestAllFilesCheck")
                 }
-            }
+            })
             if (generateTestsInBuildDirectory) {
                 this.outputs.dir(generationPath).withPropertyName("generatedTests")
                 doFirst {

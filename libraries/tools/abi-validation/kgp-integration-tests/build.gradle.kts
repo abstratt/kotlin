@@ -7,7 +7,8 @@ projectTests {
     testTask(jUnitMode = JUnitMode.JUnit4) {
         // Disable KONAN_DATA_DIR env variable for all integration tests
         // because we are using `konan.data.dir` gradle property instead
-        environment.remove("KONAN_DATA_DIR")
+        // environment is now a MapProperty with no remove(); drop the key by resetting the filtered map
+        environment.set(environment.get().filterKeys { it != "KONAN_DATA_DIR" })
 
         dependsOnKotlinGradlePluginInstall()
 

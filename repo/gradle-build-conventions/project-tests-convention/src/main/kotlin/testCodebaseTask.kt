@@ -48,8 +48,9 @@ fun ProjectTestsExtension.testCodebaseTask(
         skipInLocalBuild = false,
     ) {
         group = "verification"
-        classpath += codebaseTest.runtimeClasspath
-        testClassesDirs = codebaseTest.output.classesDirs
+        // classpath is now a ConfigurableFileCollection; from(...) appends, setFrom(...) replaces
+        classpath.from(codebaseTest.runtimeClasspath)
+        testClassesDirs.setFrom(codebaseTest.output.classesDirs)
 
         val projectDirectory = project.isolated.projectDirectory
         inputs.dir(projectDirectory.dir("src"))

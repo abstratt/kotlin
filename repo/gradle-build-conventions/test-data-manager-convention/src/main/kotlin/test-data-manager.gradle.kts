@@ -111,7 +111,8 @@ private fun JavaExec.wireFromTestTask(peerTaskName: String) {
      *
      * Also see KT-84278.
      */
-    systemProperties = testTask.systemProperties.filterKeys { !it.startsWith("java.security.") }
+    // systemProperties is now a MapProperty; filter lazily via map { } and set the resulting provider
+    systemProperties.set(testTask.systemProperties.map { props -> props.filterKeys { key -> !key.startsWith("java.security.") } })
 
     // Forward idea.active to enable IDE integration in TestDataManagerRunner
     if (project.providers.systemProperty("idea.active").isPresent) {
