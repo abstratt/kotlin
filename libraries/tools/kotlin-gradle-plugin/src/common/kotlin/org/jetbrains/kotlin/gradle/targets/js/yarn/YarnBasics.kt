@@ -57,10 +57,11 @@ abstract class YarnBasics internal constructor(
             val command = environment.executable
             if (environment.standalone) {
                 exec.executable = command
-                exec.setArgs(arguments)
+                // ExecSpec.args is now a ListProperty<String>; setArgs was removed.
+                exec.args.set(arguments)
             } else {
                 exec.executable = nodeExecutable
-                exec.setArgs(listOf(command) + arguments)
+                exec.args.set(listOf(command) + arguments)
             }
 
             exec.workingDir = dir.get()

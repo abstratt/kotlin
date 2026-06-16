@@ -144,7 +144,9 @@ internal class KotlinJvmRunDslImpl @UnsafeApi constructor(
     }
 
     override fun setArgs(args: Iterable<*>) {
-        task.configure { it.setArgs(args) }
+        // JavaExec.args is now a ListProperty<String>; setArgs(Iterable) was removed.
+        // Replace the whole list, matching the old setter's semantics.
+        task.configure { it.args.set(args.map { arg -> arg.toString() }) }
     }
 
     override fun classpath(vararg paths: Any) {
@@ -152,7 +154,9 @@ internal class KotlinJvmRunDslImpl @UnsafeApi constructor(
     }
 
     override fun setClasspath(classpath: FileCollection) {
-        task.configure { it.setClasspath(classpath) }
+        // JavaExec.classpath is now a ConfigurableFileCollection; setClasspath was removed.
+        // setFrom replaces all entries, matching the old setter's semantics.
+        task.configure { it.classpath.setFrom(classpath) }
     }
 
     override fun classpath(compilation: KotlinCompilation<*>) {

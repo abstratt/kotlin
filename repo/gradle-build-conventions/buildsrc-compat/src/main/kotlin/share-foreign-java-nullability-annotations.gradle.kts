@@ -26,7 +26,8 @@ tasks.named<Test>("test") {
         .withPropertyName("annotationsFiles")
         .withNormalizer(ClasspathNormalizer::class)
 
-    jvmArgumentProviders += CommandLineArgumentProvider {
+    // jvmArgumentProviders is now a ListProperty; use add() instead of the += operator.
+    jvmArgumentProviders.add(CommandLineArgumentProvider {
         listOf("-Dthird.party.annotations.classpath=${annotationsFiles.asPath}")
-    }
+    })
 }

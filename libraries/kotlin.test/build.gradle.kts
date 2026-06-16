@@ -328,7 +328,7 @@ tasks {
                 if (excludeAsserterContributor) {
                     val mainCompilation = kotlin.jvm().compilations["$framework"]
                     classpath -= mainCompilation.output.allOutputs
-                    filter.excludePatterns += "*ContributorTest"
+                    filter.excludePatterns.add("*ContributorTest")
                 }
                 testClassesDirs = testCompilation.output.classesDirs
                 when (framework) {
