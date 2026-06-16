@@ -26,7 +26,7 @@ tasks.named<Test>("test") {
         .withPropertyName("annotationsFiles")
         .withNormalizer(ClasspathNormalizer::class)
 
-    jvmArgumentProviders += CommandLineArgumentProvider {
+    jvmArgumentProviders.add(CommandLineArgumentProvider {
         listOf("-Dthird.party.annotations.classpath=${annotationsFiles.asPath}")
-    }
+    })
 }

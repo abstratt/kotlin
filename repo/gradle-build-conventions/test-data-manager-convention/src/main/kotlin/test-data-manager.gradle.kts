@@ -93,7 +93,7 @@ private fun JavaExec.wireFromTestTask(peerTaskName: String) {
     enableAssertions = testTask.enableAssertions
     minHeapSize = testTask.minHeapSize
     maxHeapSize = testTask.maxHeapSize
-    jvmArgumentProviders += testTask.jvmArgumentProviders
+    jvmArgumentProviders.addAll(testTask.jvmArgumentProviders)
     javaLauncher = testTask.javaLauncher
 
     /**
