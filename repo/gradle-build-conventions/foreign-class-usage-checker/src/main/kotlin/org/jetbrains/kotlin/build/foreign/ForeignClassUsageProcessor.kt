@@ -65,7 +65,8 @@ internal class ForeignClassUsageProcessor(nonPublicMarkers: Set<String>, private
     }
 
     fun process(inputStream: InputStream) {
-        val classReader = ClassReader(inputStream)
+        // ClassReader(InputStream) was removed in the bundled ASM; read the bytes and use ClassReader(byte[])
+        val classReader = ClassReader(inputStream.readBytes())
         val classNode = ClassNode()
 
         classReader.accept(classNode, ClassReader.SKIP_CODE or ClassReader.SKIP_DEBUG)

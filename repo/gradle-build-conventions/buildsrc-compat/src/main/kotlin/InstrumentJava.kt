@@ -36,7 +36,9 @@ class InstrumentJava(@Transient val javaInstrumentator: Configuration) : Action<
                 "taskdef"(
                     "name" to "instrumentIdeaExtensions",
                     "classpath" to instrumentatorClasspath,
-                    "loaderref" to "java2.loader",
+                    // Load the instrumentation classes (incl. its bundled org.jetbrains.org.objectweb.asm)
+                    // from this classpath first, so Gradle's worker ASM doesn't shadow ClassReader(InputStream).
+                    "reverseloader" to "true",
                     "classname" to "com.intellij.ant.InstrumentIdeaExtensions"
                 )
             }

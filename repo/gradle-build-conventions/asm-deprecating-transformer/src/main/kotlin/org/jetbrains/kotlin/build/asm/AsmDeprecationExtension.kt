@@ -64,7 +64,8 @@ abstract class AsmDeprecationExtension {
                 archiveOperations.zipTree(originalShadowJar).visit {
                     if (name.endsWith(".class") && spec.isSatisfiedBy(this)) {
                         open().use { inputStream ->
-                            val classReader = ClassReader(inputStream)
+                            // ClassReader(InputStream) was removed in the bundled ASM; read the bytes and use ClassReader(byte[])
+                            val classReader = ClassReader(inputStream.readBytes())
                             val classWriter = ClassWriter(classReader, ClassWriter.COMPUTE_FRAMES)
                             val classVisitor = DeprecatingClassTransformer(classWriter, deprecationMessage) { className ->
                                 require(className.contains('.')) {
