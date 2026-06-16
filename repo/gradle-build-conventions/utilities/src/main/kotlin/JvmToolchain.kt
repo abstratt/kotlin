@@ -72,7 +72,7 @@ fun Project.configureJvmToolchain(jdkVersion: JdkMajorVersion) {
             .configureEach {
                 with(this as JavaCompile) {
                     options.compilerArgs.add("-proc:none")
-                    options.encoding = "UTF-8"
+                    options.encoding.set("UTF-8")
                 }
             }
     }
