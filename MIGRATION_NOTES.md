@@ -1,14 +1,26 @@
 # Migration Notes — residual scanner hits (reviewed)
 
-All real call sites the scanner could drive against `migration-data.json`
-(distro pair `g94-to-PAPI-20260204`) were rewritten in the
-`Migrate Build Scripts and Gradle API Usages` commit:
+The real call sites are in the **build logic compiled against the preview distribution**:
+the settings/convention plugins under `repo/`, the root and subproject `*.gradle.kts`
+scripts, and the `kotlin-native/build-tools` included build. Those were rewritten and
+verified by the `` Verify with `./gradlew help` `` and `` Verify with `./gradlew assemble` ``
+commits (e.g. `TestFilter.excludePatterns`/`includePatterns` → `SetProperty`,
+`JavaForkOptions.jvmArgumentProviders` → `ListProperty` `.add()`/`.addAll()`,
+`Test.classpath`/`testClassesDirs` → `ConfigurableFileCollection.setFrom()`,
+`*ArtifactRepository.url` → `Property<URI>`, exec-spec `executable`/`args`/`standardOutput`
+→ `.set()`, `BuildCache`/archive booleans → `Property<Boolean>`).
 
-- `JavaExec.args` / `JavaExec.classpath` removed setters in `KotlinJvmRun` (`it.args.set(...)`, `it.classpath.setFrom(...)`).
-- `org.gradle.process.ExecSpec.setArgs(...)` in `YarnBasics` and `Npm` (→ `args.set(...)`), reached through `execWithProgress(...) { execSpec: ExecSpec -> }`.
-- `UrlArtifactRepository.url` is now `Property<URI>` in `MavenRepositories` (→ `getUrl().set(URI)`).
-- `TestFilter.excludePatterns` is now `SetProperty` (`libraries/kotlin.test/build.gradle.kts`, → `.add(...)`).
-- `JavaForkOptions.jvmArgumentProviders` is now a `ListProperty`; every `+=` on it was converted to `.add(...)` / `.addAll(...)` (`setupIrJsBoxTests.kt`, `jsTest.kt`, `share-foreign-java-nullability-annotations.gradle.kts`, `java-flight-recorder.gradle.kts`, `test-data-manager.gradle.kts`, `wasm/wasm.tests/build.gradle.kts`).
+**Important: the Kotlin Gradle Plugin source is NOT migrated.** Every source set under
+`libraries/tools/kotlin-gradle-plugin*/src/` (and the related KGP-family plugin modules)
+compiles against a **pinned Gradle API version 7.6** — see
+`repo/gradle-build-conventions/gradle-plugins-common/src/main/kotlin/gradle/GradlePluginVariant.kt`,
+`GRADLE_MIN("main", "7.6", "7.6", …)` — chosen for backward compatibility, **not** against
+the preview distribution. On Gradle 7.6 these accessors are still the old non-lazy API
+(`setArgs`, `setClasspath`, `isPreserveFileTimestamps`, `url: URI`, …), so every scanner hit
+in KGP source is a **false positive for this migration** and the source is intentionally left
+on the 7.6 API (see section 9). (An earlier pass mistakenly rewrote a few KGP files to the
+lazy API; that broke `:kotlin-gradle-plugin:compileCommonKotlin` against the 7.6 API and was
+reverted.)
 
 Everything below is a residual hit the scanner still reports but which is **not** a
 removed/changed Gradle accessor at the call site. Each group names the actual
@@ -226,3 +238,17 @@ value. Left as-is intentionally.
 - libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/resources/testProject/native-apple-devices-common/common-ios/lib/build.gradle.kts — url@37
 - libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/resources/testProject/native-apple-devices-common/common-tvos/lib/build.gradle.kts — url@37
 - libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/resources/testProject/native-apple-devices-common/common-watchos/lib/build.gradle.kts — url@49
+
+## 9. KGP plugin source pinned to Gradle API 7.6 (intentionally left on the old API)
+
+These additional files under `libraries/tools/kotlin-gradle-plugin/src/` are flagged by the
+scanner but compile against the pinned Gradle 7.6 API (see the note in the header), so the
+old non-lazy accessors are correct here and must stay:
+
+- libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/yarn/YarnBasics.kt — args@60,63: `org.gradle.process.ExecSpec.setArgs(...)` exists on Gradle 7.6
+- libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/tasks/TasksOutputsBackup.kt — file@99: KGP's own `Provider<…>.getFile()` extension (fileUtils.kt)
+- libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/testing/KotlinAggregateExecutionSource.kt — name@33: `override fun getName()` for `org.gradle.api.Named` (read-only String)
+- libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/internal/compilerRunner/native/KotlinNativeToolRunner.kt — systemProperties@75: a local `val systemProperties = System.getProperties()` (JDK API, not `JavaForkOptions.systemProperties`)
+- libraries/tools/kotlin-gradle-plugin/src/functionalTest/kotlin/org/jetbrains/kotlin/gradle/unitTests/EmbedAndSignTaskTests.kt — file@53: KGP's own `Provider<RegularFile>.getFile()` extension (functionalTest, also 7.6-pinned)
+- libraries/tools/kotlin-gradle-plugin/src/functionalTest/kotlin/org/jetbrains/kotlin/gradle/unitTests/InvokeWhenCreatedTest.kt — name@27: `override fun getName()` for `org.gradle.api.Named`
+- libraries/tools/kotlin-gradle-plugin/src/functionalTest/kotlin/org/jetbrains/kotlin/gradle/unitTests/ReportDataTest.kt — tags@47: `StatisticData.getTags()` (KGP build-statistics type), not `StandardJavadocDocletOptions.tags`
