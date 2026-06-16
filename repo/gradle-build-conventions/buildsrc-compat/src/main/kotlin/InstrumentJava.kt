@@ -33,10 +33,14 @@ class InstrumentJava(@Transient val javaInstrumentator: Configuration) : Action<
 
         task.doLast {
             task.ant.withGroovyBuilder {
+                // Use a child-first ("reverseloader") classloader for the instrumentator and drop the
+                // shared loaderref so IntelliJ's bundled ASM is used instead of being shadowed by the
+                // Gradle 9.7 preview's ASM, which lacks ClassReader(InputStream)
+                // (NoSuchMethodError: org.jetbrains.org.objectweb.asm.ClassReader.<init>(InputStream)).
                 "taskdef"(
                     "name" to "instrumentIdeaExtensions",
                     "classpath" to instrumentatorClasspath,
-                    "loaderref" to "java2.loader",
+                    "reverseloader" to "true",
                     "classname" to "com.intellij.ant.InstrumentIdeaExtensions"
                 )
             }
