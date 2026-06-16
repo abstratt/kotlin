@@ -359,7 +359,7 @@ fun ProjectTestsExtension.nativeTestTask(
 
     if (kotlinBuildProperties.isKotlinNativeEnabled.get()) {
         if (!project.plugins.hasPlugin("test-inputs-check")) {
-            workingDir = project.rootDir
+            workingDir.set(project.rootDir)
         }
 
         // Use ARM64 JDK on ARM64 Mac as required by the K/N compiler.
@@ -448,7 +448,7 @@ fun ProjectTestsExtension.nativeTestTask(
                 buildString {
                     appendLine("$path parallel test execution parameters:")
                     append("  Available CPU cores = $availableCpuCores")
-                    systemProperties.filterKeys { it.startsWith("junit.jupiter") }.toSortedMap().forEach { (key, value) ->
+                    systemProperties.get().filterKeys { it.startsWith("junit.jupiter") }.toSortedMap().forEach { (key, value) ->
                         append("\n  $key = $value")
                     }
                 }

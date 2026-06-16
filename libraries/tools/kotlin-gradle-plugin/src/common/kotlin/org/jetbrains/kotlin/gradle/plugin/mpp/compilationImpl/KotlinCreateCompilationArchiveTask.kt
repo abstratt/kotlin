@@ -143,8 +143,8 @@ private fun KotlinJvmCompilation.registerJvmCompilationJarTask(
     task.from(output.allOutputs)
     task.archiveBaseName.convention(compilation.target.disambiguateName(compilation.name))
 
-    task.isPreserveFileTimestamps = false
-    task.isReproducibleFileOrder = true
+    task.preserveFileTimestamps.set(false)
+    task.reproducibleFileOrder.set(true)
 }
 
 internal fun KotlinJvmCompilation.registerArchiveTask(

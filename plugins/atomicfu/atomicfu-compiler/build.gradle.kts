@@ -222,7 +222,7 @@ projectTests {
                 // But the compiler doesn't know where to look for this dependency, and ends up looking in the working directory.
                 // In the end, this dependency is not needed for the final binary, and so can be skipped.
                 // KT-85908
-                val missingCInteropLibrary = workingDir.resolve("org.jetbrains.kotlinx:atomicfu-cinterop-interop")
+                val missingCInteropLibrary = workingDir.get().asFile.resolve("org.jetbrains.kotlinx:atomicfu-cinterop-interop")
                 add("permission java.io.FilePermission \"$missingCInteropLibrary\", \"read\";")
             }
         }

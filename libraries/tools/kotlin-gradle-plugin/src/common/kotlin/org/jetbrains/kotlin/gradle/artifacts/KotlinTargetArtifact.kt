@@ -29,8 +29,8 @@ internal fun KotlinTarget.createArtifactsTask(configure: (Jar) -> Unit = {}): Ta
     return project.registerTask<Jar>(artifactsTaskName) { jar ->
         jar.description = "Assembles an archive containing the main classes."
         jar.group = BasePlugin.BUILD_GROUP
-        jar.isPreserveFileTimestamps = false
-        jar.isReproducibleFileOrder = true
+        jar.preserveFileTimestamps.set(false)
+        jar.reproducibleFileOrder.set(true)
 
         disambiguationClassifier?.let { classifier ->
             jar.archiveAppendix.set(classifier.toLowerCaseAsciiOnly())

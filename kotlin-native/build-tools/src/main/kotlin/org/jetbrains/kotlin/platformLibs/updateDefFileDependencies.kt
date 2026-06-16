@@ -155,9 +155,9 @@ private open class UpdateDefFileDependenciesTask @Inject constructor(
         val diff = ByteArrayOutputStream()
         execOperations.exec {
             commandLine("/usr/bin/diff", "/dev/stdin", changedDefFile.path)
-            standardInput = initialDefFile
-            standardOutput = diff
-            setIgnoreExitValue(true)
+            standardInput.set(initialDefFile)
+            standardOutput.set(diff)
+            ignoreExitValue.set(true)
         }
         return diff.toString()
     }

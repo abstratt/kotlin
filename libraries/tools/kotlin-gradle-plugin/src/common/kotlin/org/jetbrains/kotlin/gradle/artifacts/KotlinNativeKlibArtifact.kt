@@ -76,8 +76,8 @@ internal fun AbstractKotlinNativeCompilation.maybeCreateKlibPackingTask(
         task.archiveExtension.set("klib")
         val klibDisambiguator = target.disambiguateName(lowerCamelCaseName(classifier, name))
         task.archiveBaseName.convention("${project.name}-$klibDisambiguator")
-        task.isPreserveFileTimestamps = false
-        task.isReproducibleFileOrder = true
+        task.preserveFileTimestamps.set(false)
+        task.reproducibleFileOrder.set(true)
     }
 }
 

@@ -19,7 +19,7 @@ fun Test.configureCacheDisabling() {
     // `kotlin.build.cache.tests.disabled` property is used for master builds to always run the tests
     // We don't atually disable the tests, just upToDateWhen, so we still push to the BuildCache
     outputs.upToDateWhen { !testCacheDisabled }
-    outputs.doNotCacheIf("Caching tests is disabled because `workingDir` is set to `rootDir`") { workingDir == rootDir }
+    outputs.doNotCacheIf("Caching tests is disabled because `workingDir` is set to `rootDir`") { workingDir.get().asFile == rootDir }
 }
 
 fun Test.configureJvmArgumentProviders() {

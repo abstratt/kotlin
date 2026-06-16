@@ -75,11 +75,12 @@ projectTests {
         generateTestsInBuildDirectory = true, skipCollectDataTask = true
     ) {
         fun String?.withModelDumpOrEmpty() = this?.let { "$it/test-project-model-dump" }.orEmpty()
-        args = args!! + "--" +
+        // args is now a ListProperty<String>; resolve the current value and reset with the extra args.
+        args.set(args.get() + "--" +
                 "Kotlin" + kotlinBuildProperties.pathToKotlinModularizedTestData.withModelDumpOrEmpty() +
                 "IntelliJ" + kotlinBuildProperties.pathToIntellijModularizedTestData.withModelDumpOrEmpty() +
                 "YouTrack" + kotlinBuildProperties.pathToYoutrackModularizedTestData.withModelDumpOrEmpty() +
-                "Space" + kotlinBuildProperties.pathToSpaceModularizedTestData.withModelDumpOrEmpty()
+                "Space" + kotlinBuildProperties.pathToSpaceModularizedTestData.withModelDumpOrEmpty())
     }
 }
 

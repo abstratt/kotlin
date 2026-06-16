@@ -268,8 +268,8 @@ fun Project.configureArtifacts() {
     }
 
     tasks.withType<AbstractArchiveTask>().configureEach {
-        isPreserveFileTimestamps = false
-        isReproducibleFileOrder = true
+        preserveFileTimestamps.set(false)
+        reproducibleFileOrder.set(true)
         filePermissions {
             configureDefaultFilePermissions()
         }

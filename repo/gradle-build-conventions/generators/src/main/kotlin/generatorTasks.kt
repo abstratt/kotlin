@@ -101,7 +101,7 @@ fun Project.generatedSourcesTask(
     }
     val generationRoot = layout.projectDirectory.dir(genPath)
     val task = tasks.register<JavaExec>(taskName) {
-        workingDir = rootDir
+        workingDir.set(rootDir)
         classpath(generatorClasspath)
         mainClass.set(generatorMainClass)
         systemProperties["line.separator"] = "\n"
