@@ -157,7 +157,8 @@ private open class UpdateDefFileDependenciesTask @Inject constructor(
             commandLine("/usr/bin/diff", "/dev/stdin", changedDefFile.path)
             standardInput = initialDefFile
             standardOutput = diff
-            setIgnoreExitValue(true)
+            // ExecSpec.ignoreExitValue is removed in Gradle 10; it is now a Property<Boolean>.
+            getIgnoreExitValue().set(true)
         }
         return diff.toString()
     }
