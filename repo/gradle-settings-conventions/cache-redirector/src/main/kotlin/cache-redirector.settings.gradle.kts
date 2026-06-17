@@ -201,9 +201,10 @@ fun URI.maybeRedirect(): URI {
 
 fun RepositoryHandler.redirect() = configureEach {
     when (this) {
-        is MavenArtifactRepository -> url = url.maybeRedirect()
-        is IvyArtifactRepository -> @Suppress("SENSELESS_COMPARISON") if (url != null) {
-            url = url.maybeRedirect()
+        // *ArtifactRepository.url is now Property<URI>; resolve it to apply the URI extension and reassign.
+        is MavenArtifactRepository -> url = url.get().maybeRedirect()
+        is IvyArtifactRepository -> if (url.isPresent) {
+            url = url.get().maybeRedirect()
         }
     }
 }
@@ -231,8 +232,8 @@ abstract class CheckRepositoriesTask : DefaultTask() {
         project.repositories
             .filterIsInstance<IvyArtifactRepository>()
             .filter {
-                @Suppress("SENSELESS_COMPARISON")
-                it.url == null
+                // url is now Property<URI>; "no url configured" is absence, not null.
+                !it.url.isPresent
             }
             .map { it.name }
     }
@@ -281,13 +282,14 @@ abstract class CheckRepositoriesTask : DefaultTask() {
             host == "buildserver.labs.intellij.net"
 
     private fun RepositoryHandler.findNonCachedRepositories(): List<String> {
+        // url is now Property<URI>; resolve it before applying the URI extension / toString().
         val mavenNonCachedRepos = filterIsInstance<MavenArtifactRepository>()
-            .filterNot { it.url.isCachedOrLocal() }
-            .map { it.url.toString() }
+            .filterNot { it.url.get().isCachedOrLocal() }
+            .map { it.url.get().toString() }
 
         val ivyNonCachedRepos = filterIsInstance<IvyArtifactRepository>()
-            .filterNot { it.url.isCachedOrLocal() }
-            .map { it.url.toString() }
+            .filterNot { it.url.get().isCachedOrLocal() }
+            .map { it.url.get().toString() }
 
         return mavenNonCachedRepos + ivyNonCachedRepos
     }

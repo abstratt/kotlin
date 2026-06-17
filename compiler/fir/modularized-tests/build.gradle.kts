@@ -75,7 +75,8 @@ projectTests {
         generateTestsInBuildDirectory = true, skipCollectDataTask = true
     ) {
         fun String?.withModelDumpOrEmpty() = this?.let { "$it/test-project-model-dump" }.orEmpty()
-        args = args!! + "--" +
+        // args is now a ListProperty; resolve current value before building the new list.
+        args = args.get() + "--" +
                 "Kotlin" + kotlinBuildProperties.pathToKotlinModularizedTestData.withModelDumpOrEmpty() +
                 "IntelliJ" + kotlinBuildProperties.pathToIntellijModularizedTestData.withModelDumpOrEmpty() +
                 "YouTrack" + kotlinBuildProperties.pathToYoutrackModularizedTestData.withModelDumpOrEmpty() +

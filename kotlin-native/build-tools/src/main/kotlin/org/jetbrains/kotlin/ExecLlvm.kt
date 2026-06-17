@@ -4,6 +4,7 @@
  */
 
 package org.jetbrains.kotlin
+import org.gradle.kotlin.dsl.*
 
 import org.gradle.api.Action
 import org.gradle.process.ExecOperations

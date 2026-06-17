@@ -88,7 +88,8 @@ buildCache {
     local {
         isEnabled = buildProperties.localBuildCacheEnabled.get()
         if (buildProperties.localBuildCacheDirectory.orNull != null) {
-            directory = buildProperties.localBuildCacheDirectory.get()
+            // directory is now a DirectoryProperty; a String has no assign overload, so wrap in File.
+            directory = java.io.File(buildProperties.localBuildCacheDirectory.get())
         }
     }
     if (develocity.server.isPresent) {

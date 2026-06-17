@@ -4,6 +4,7 @@
  */
 
 package org.jetbrains.kotlin.platformLibs
+import org.gradle.kotlin.dsl.*
 
 import org.gradle.api.DefaultTask
 import org.gradle.api.Project

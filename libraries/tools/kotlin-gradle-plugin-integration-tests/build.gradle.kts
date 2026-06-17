@@ -182,7 +182,8 @@ fun Test.applyKotlinNativeConfiguration() {
     if (project.kotlinBuildProperties.isKotlinNativeEnabled.get() && !project.kotlinBuildProperties.isTeamcityBuild.get()) {
         dependsOn(":kotlin-native:install")
         // This is the version that K/N bundle is assumed to be published with
-        systemProperties["kotlinNativeVersion"] = project.kotlinBuildProperties.defaultSnapshotVersion.orNull
+        // systemProperties is now a MapProperty; its index-set rejects null, so only put when present.
+        project.kotlinBuildProperties.defaultSnapshotVersion.orNull?.let { systemProperties["kotlinNativeVersion"] = it }
     }
 
     val kotlinNativeVersionForTestRuns = project.kotlinBuildProperties.stringProperty("kotlinNativeVersionForGradleIT").orNull
@@ -390,7 +391,8 @@ val kgpTestingUtilities = configurations.detachedConfiguration(
 tasks.withType<Test>().configureEach {
     // Disable KONAN_DATA_DIR env variable for all integration tests
     // because we are using `konan.data.dir` gradle property instead
-    environment.remove("KONAN_DATA_DIR")
+    // environment is now a MapProperty with no remove; resolve, drop the key, reset.
+    environment.set(environment.get() - "KONAN_DATA_DIR")
     applyKotlinNativeConfiguration()
 
     val noTestProperty = project.providers.gradleProperty("noTest")

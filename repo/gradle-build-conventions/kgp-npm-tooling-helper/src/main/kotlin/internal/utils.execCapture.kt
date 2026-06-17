@@ -25,9 +25,10 @@ internal fun ExecOperations.execCapture(
         exec { exec ->
             exec.commandLine(commandLine)
             exec.workingDir(workDir)
-            exec.standardOutput = stdOut
-            exec.errorOutput = errorOut
-            exec.isIgnoreExitValue = true
+            // ExecSpec stream/flag setters are removed in Gradle 10; these are now lazy properties.
+            exec.standardOutput.set(stdOut)
+            exec.errorOutput.set(errorOut)
+            exec.isIgnoreExitValue.set(true)
         }
 
     require(result.exitValue == 0) {
