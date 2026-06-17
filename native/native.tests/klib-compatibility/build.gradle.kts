@@ -136,8 +136,13 @@ fun Project.customCompilerTest(
             )
         }
         doLast {
-            systemProperties.remove("kotlin.internal.native.test.compat.customCompilerDist")
-            systemProperties.remove("kotlin.internal.native.test.compat.customCompilerClasspath")
+            // systemProperties is now a MapProperty (no .remove); rebuild the value without these keys
+            systemProperties.set(
+                systemProperties.get() - setOf(
+                    "kotlin.internal.native.test.compat.customCompilerDist",
+                    "kotlin.internal.native.test.compat.customCompilerClasspath",
+                )
+            )
         }
         systemProperty("kotlin.internal.native.test.compat.customCompilerVersion", version.rawVersion)
         body()

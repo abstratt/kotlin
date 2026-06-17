@@ -182,7 +182,9 @@ fun Test.applyKotlinNativeConfiguration() {
     if (project.kotlinBuildProperties.isKotlinNativeEnabled.get() && !project.kotlinBuildProperties.isTeamcityBuild.get()) {
         dependsOn(":kotlin-native:install")
         // This is the version that K/N bundle is assumed to be published with
-        systemProperties["kotlinNativeVersion"] = project.kotlinBuildProperties.defaultSnapshotVersion.orNull
+        // systemProperties is now a MapProperty<String, Any> (no nullable values via the index operator);
+        // wire the Provider<String> lazily instead of resolving it to a nullable String
+        systemProperties.put("kotlinNativeVersion", project.kotlinBuildProperties.defaultSnapshotVersion)
     }
 
     val kotlinNativeVersionForTestRuns = project.kotlinBuildProperties.stringProperty("kotlinNativeVersionForGradleIT").orNull
