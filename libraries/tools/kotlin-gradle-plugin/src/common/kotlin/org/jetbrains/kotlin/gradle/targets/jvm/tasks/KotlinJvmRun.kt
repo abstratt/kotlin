@@ -144,9 +144,7 @@ internal class KotlinJvmRunDslImpl @UnsafeApi constructor(
     }
 
     override fun setArgs(args: Iterable<*>) {
-        // JavaExec.setArgs is removed in Gradle 10; getArgs() is now a ListProperty<String>.
-        // The old setArgs(Iterable<?>) coerced each element to String, so preserve that here.
-        task.configure { it.getArgs().set(args.map { arg -> arg.toString() }) }
+        task.configure { it.setArgs(args) }
     }
 
     override fun classpath(vararg paths: Any) {
@@ -154,9 +152,7 @@ internal class KotlinJvmRunDslImpl @UnsafeApi constructor(
     }
 
     override fun setClasspath(classpath: FileCollection) {
-        // JavaExec.setClasspath is removed in Gradle 10; getClasspath() is now a
-        // ConfigurableFileCollection. setFrom replaces entries, matching the old setter.
-        task.configure { it.getClasspath().setFrom(classpath) }
+        task.configure { it.setClasspath(classpath) }
     }
 
     override fun classpath(compilation: KotlinCompilation<*>) {
