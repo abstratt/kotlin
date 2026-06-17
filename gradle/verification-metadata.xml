@@ -10,6 +10,11 @@
          <trust file=".*[.]module" regex="true"/>
          <trust file=".*[.]pom" regex="true"/>
          <trust group="gradle" name="gradle" file="gradle-.*-src[.]zip" regex="true"/>
+         <!-- Migration relaxation: the Provider API preview distribution bundles plugin
+              artifacts (gradle-kotlin-dsl-plugins, kotlin-assignment-*) absent from this
+              checked-in metadata. Trust all jars while migrating against the throwaway
+              preview build; revert when migrating against a released Gradle. -->
+         <trust file=".*[.]jar" regex="true"/>
       </trusted-artifacts>
    </configuration>
    <components>

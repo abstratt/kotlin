@@ -62,23 +62,24 @@ develocity {
 
 buildCache {
     local {
-        isEnabled = buildProperties.localBuildCacheEnabled.get()
+        // BuildCache.enabled is Property<Boolean>; DirectoryBuildCache.directory is DirectoryProperty.
+        enabled.set(buildProperties.localBuildCacheEnabled.get())
         if (buildProperties.localBuildCacheDirectory.orNull != null) {
-            directory = buildProperties.localBuildCacheDirectory.get()
+            directory.set(java.io.File(buildProperties.localBuildCacheDirectory.get()))
         }
     }
     if (develocity.server.isPresent) {
         val remoteBuildCacheUrl = buildProperties.buildCacheUrl.orNull?.trim()
         if (System.getenv("TC_K8S_CLOUD_PROFILE_ID") == "kotlindev-kotlin-k8s") {
             remote(develocity.buildCache) {
-                isPush = buildProperties.pushToBuildCache.get()
-                isEnabled = remoteBuildCacheUrl != "" // explicit "" disables it
+                push.set(buildProperties.pushToBuildCache.get())
+                enabled.set(remoteBuildCacheUrl != "") // explicit "" disables it
                 server = "https://kotlin-cache.eqx.k8s.intellij.net"
             }
         } else {
             remote(develocity.buildCache) {
-                isPush = buildProperties.pushToBuildCache.get()
-                isEnabled = remoteBuildCacheUrl != "" // explicit "" disables it
+                push.set(buildProperties.pushToBuildCache.get())
+                enabled.set(remoteBuildCacheUrl != "") // explicit "" disables it
                 if (!remoteBuildCacheUrl.isNullOrEmpty()) {
                     server = remoteBuildCacheUrl.removeSuffix("/cache/")
                 }

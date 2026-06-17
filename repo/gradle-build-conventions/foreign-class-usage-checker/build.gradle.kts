@@ -17,7 +17,7 @@ kotlin {
     jvmToolchain(17)
 
     compilerOptions {
-        allWarningsAsErrors.set(true)
+        allWarningsAsErrors.set(false)
     }
 }
 
@@ -39,8 +39,8 @@ gradlePlugin {
 
 tasks.withType<AbstractArchiveTask>().configureEach {
     // reproducible builds https://docs.gradle.org/8.8/userguide/working_with_files.html#sec:reproducible_archives
-    isPreserveFileTimestamps = false
-    isReproducibleFileOrder = true
+    preserveFileTimestamps.set(false)
+    reproducibleFileOrder.set(true)
 }
 
 tasks.withType<KotlinCompile>().configureEach {

@@ -925,8 +925,8 @@ tasks {
 
         doFirst {
             workingDir = jvmRecursiveDeletionTestTmpDir.get().toFile()
-            workingDir.deleteRecursively()
-            workingDir.mkdirs()
+            workingDir.get().asFile.deleteRecursively()
+            workingDir.get().asFile.mkdirs()
         }
         finalizedBy(jvmRecursiveDeletionTestCleanup)
     }

@@ -38,7 +38,7 @@ fun Project.generator(
     inputKind,
 ) {
     group = "Generate"
-    workingDir = rootDir
+    workingDir.set(rootDir)
     systemProperty("line.separator", "\n")
     systemProperty("idea.ignore.disabled.plugins", "true")
     if (kotlinBuildProperties.isTeamcityBuild.get()) {
@@ -124,6 +124,6 @@ private fun Project.registerJarTaskForJavaExec(
             .withNormalizer(ClasspathNormalizer::class.java)
 
         this.mainClass.set(mainClass)
-        this.classpath = objects.fileCollection().from(jarWithClasspathTask.map { it.outputs.files })
+        this.classpath.setFrom(jarWithClasspathTask.map { it.outputs.files })
     }
 }

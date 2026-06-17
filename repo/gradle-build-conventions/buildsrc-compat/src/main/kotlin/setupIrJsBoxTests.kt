@@ -47,8 +47,9 @@ fun Test.useJsIrBoxTests(
 
     systemProperty("kotlin.js.test.root.out.dir", "${buildDir.get().asFile.relativeTo(project.projectDir)}/")
 
-    jvmArgumentProviders += project.objects.newInstance<SystemPropertyClasspathProvider>().apply {
+    // jvmArgumentProviders is now a ListProperty; use add() instead of the += operator.
+    jvmArgumentProviders.add(project.objects.newInstance<SystemPropertyClasspathProvider>().apply {
         classpath.from(project.rootDir.resolve("js/js.tests/testFixtures/org/jetbrains/kotlin/js/engine/repl.js"))
         property.set("javascript.engine.path.repl")
-    }
+    })
 }

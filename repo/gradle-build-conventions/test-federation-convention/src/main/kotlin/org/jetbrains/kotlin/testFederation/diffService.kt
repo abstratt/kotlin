@@ -51,9 +51,9 @@ internal abstract class FeatureBranchDiffBuildService : BuildService<FeatureBran
         val err = ByteArrayOutputStream()
         val result = exec.exec {
             commandLine("git", "diff", "--name-only", "origin/master...HEAD")
-            isIgnoreExitValue = true
-            standardOutput = out
-            errorOutput = err
+            ignoreExitValue.set(true)
+            standardOutput.set(out)
+            errorOutput.set(err)
         }
 
         if (result.exitValue != 0) throw Exception(
@@ -68,9 +68,9 @@ internal abstract class FeatureBranchDiffBuildService : BuildService<FeatureBran
         val err = ByteArrayOutputStream()
         val result = exec.exec {
             commandLine("git", "log", "origin/master..HEAD", "--format=%B%x00")
-            isIgnoreExitValue = true
-            standardOutput = out
-            errorOutput = err
+            ignoreExitValue.set(true)
+            standardOutput.set(out)
+            errorOutput.set(err)
         }
 
         if (result.exitValue != 0) throw Exception(
