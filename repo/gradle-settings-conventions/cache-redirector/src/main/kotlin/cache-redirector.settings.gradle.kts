@@ -201,9 +201,10 @@ fun URI.maybeRedirect(): URI {
 
 fun RepositoryHandler.redirect() = configureEach {
     when (this) {
-        is MavenArtifactRepository -> url = url.maybeRedirect()
+        // url is now Property<URI>; resolve it to apply the URI.maybeRedirect() extension, keep the assign overload
+        is MavenArtifactRepository -> url = url.get().maybeRedirect()
         is IvyArtifactRepository -> @Suppress("SENSELESS_COMPARISON") if (url != null) {
-            url = url.maybeRedirect()
+            url = url.get().maybeRedirect()
         }
     }
 }
@@ -281,13 +282,14 @@ abstract class CheckRepositoriesTask : DefaultTask() {
             host == "buildserver.labs.intellij.net"
 
     private fun RepositoryHandler.findNonCachedRepositories(): List<String> {
+        // url is now Property<URI>; resolve it before applying URI extensions / reading the URL string
         val mavenNonCachedRepos = filterIsInstance<MavenArtifactRepository>()
-            .filterNot { it.url.isCachedOrLocal() }
-            .map { it.url.toString() }
+            .filterNot { it.url.get().isCachedOrLocal() }
+            .map { it.url.get().toString() }
 
         val ivyNonCachedRepos = filterIsInstance<IvyArtifactRepository>()
-            .filterNot { it.url.isCachedOrLocal() }
-            .map { it.url.toString() }
+            .filterNot { it.url.get().isCachedOrLocal() }
+            .map { it.url.get().toString() }
 
         return mavenNonCachedRepos + ivyNonCachedRepos
     }

@@ -5,6 +5,8 @@
 
 package org.jetbrains.kotlin.build.kgpnpmtooling.internal
 
+import org.gradle.kotlin.dsl.*
+
 import org.gradle.process.ExecOperations
 import java.io.ByteArrayOutputStream
 import java.io.File
@@ -25,9 +27,11 @@ internal fun ExecOperations.execCapture(
         exec { exec ->
             exec.commandLine(commandLine)
             exec.workingDir(workDir)
-            exec.standardOutput = stdOut
-            exec.errorOutput = errorOut
-            exec.isIgnoreExitValue = true
+            // standardOutput/errorOutput/ignoreExitValue are now lazy properties; this plain kotlin("jvm")
+            // module has no assignment-operator plugin, so use the explicit .set() form
+            exec.standardOutput.set(stdOut)
+            exec.errorOutput.set(errorOut)
+            exec.ignoreExitValue.set(true)
         }
 
     require(result.exitValue == 0) {

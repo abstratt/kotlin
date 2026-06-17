@@ -5,6 +5,8 @@
 
 package org.jetbrains.kotlin.cpp
 
+import org.gradle.kotlin.dsl.*
+
 import org.gradle.api.DefaultTask
 import org.gradle.api.file.*
 import org.gradle.api.internal.file.FileOperations
