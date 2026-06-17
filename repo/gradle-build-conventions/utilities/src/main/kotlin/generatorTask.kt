@@ -6,6 +6,7 @@
 import org.gradle.api.Project
 import org.gradle.api.tasks.*
 import org.gradle.jvm.tasks.Jar
+import org.gradle.kotlin.dsl.assign
 import org.gradle.kotlin.dsl.get
 import kotlin.properties.PropertyDelegateProvider
 import GeneratorInputKind.RuntimeClasspath

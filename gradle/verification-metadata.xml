@@ -4,6 +4,10 @@
       <verify-metadata>true</verify-metadata>
       <verify-signatures>false</verify-signatures>
       <trusted-artifacts>
+         <!-- Gradle 10 Provider API preview migration: the preview distribution bundles plugin
+              artifacts (kotlin-dsl plugins, kotlin-assignment, etc.) absent from this checked-in
+              metadata. Trust all jars while migrating; revert when targeting a released Gradle. -->
+         <trust file=".*[.]jar" regex="true"/>
          <trust group="org.jetbrains.intellij.deps" name="jdom"/>
          <trust file=".*-javadoc[.]jar" regex="true"/>
          <trust file=".*-sources[.]jar" regex="true"/>

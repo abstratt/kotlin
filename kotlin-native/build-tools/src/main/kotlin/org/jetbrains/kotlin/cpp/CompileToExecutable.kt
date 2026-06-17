@@ -4,6 +4,7 @@
  */
 
 package org.jetbrains.kotlin.cpp
+import org.gradle.kotlin.dsl.*
 
 import org.gradle.api.*
 import org.gradle.api.file.ConfigurableFileCollection

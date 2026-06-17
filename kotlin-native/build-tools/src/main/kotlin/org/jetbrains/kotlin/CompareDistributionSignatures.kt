@@ -1,4 +1,5 @@
 package org.jetbrains.kotlin
+import org.gradle.kotlin.dsl.*
 
 import kotlinBuildProperties
 import org.gradle.api.DefaultTask
