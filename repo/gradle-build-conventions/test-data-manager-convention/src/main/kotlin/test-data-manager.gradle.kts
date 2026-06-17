@@ -93,7 +93,7 @@ private fun JavaExec.wireFromTestTask(peerTaskName: String) {
     enableAssertions = testTask.enableAssertions
     minHeapSize = testTask.minHeapSize
     maxHeapSize = testTask.maxHeapSize
-    jvmArgumentProviders += testTask.jvmArgumentProviders
+    jvmArgumentProviders.addAll(testTask.jvmArgumentProviders)
     javaLauncher = testTask.javaLauncher
 
     /**
@@ -110,7 +110,7 @@ private fun JavaExec.wireFromTestTask(peerTaskName: String) {
      *
      * Also see KT-84278.
      */
-    systemProperties = testTask.systemProperties.filterKeys { !it.startsWith("java.security.") }
+    systemProperties.set(testTask.systemProperties.get().filterKeys { !it.startsWith("java.security.") })
 
     // Forward idea.active to enable IDE integration in TestDataManagerRunner
     if (project.providers.systemProperty("idea.active").isPresent) {

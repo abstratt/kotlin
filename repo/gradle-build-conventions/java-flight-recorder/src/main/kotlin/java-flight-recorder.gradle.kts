@@ -16,11 +16,11 @@ tasks.withType<Test>().configureEach {
         jfrFile.builtBy(testTask) // inform other tasks that jfrFile is built by testTask
     }
 
-    testTask.jvmArgumentProviders += objects.newInstance<JfrArgumentProvider>().apply {
+    testTask.jvmArgumentProviders.add(objects.newInstance<JfrArgumentProvider>().apply {
         jfcFile.set(jfrExtension.jfcFile)
         jfrFile.from(jfrExtension.jfrFile)
         javaLauncher.set(testTask.javaLauncher)
-    }
+    })
 
     testTask.doFirst {
         jfrExtension.jfrFile.singleFile.parentFile.mkdirs()

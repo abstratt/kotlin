@@ -124,6 +124,6 @@ private fun Project.registerJarTaskForJavaExec(
             .withNormalizer(ClasspathNormalizer::class.java)
 
         this.mainClass.set(mainClass)
-        this.classpath = objects.fileCollection().from(jarWithClasspathTask.map { it.outputs.files })
+        this.classpath.setFrom(objects.fileCollection().from(jarWithClasspathTask.map { it.outputs.files }))
     }
 }
